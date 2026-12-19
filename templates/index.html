@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TL;DR — Article Summarizer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">TL;DR</span>
+        <span class="brand-sub">Article Summarizer</span>
+      </div>
+      <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+        <span class="theme-icon" aria-hidden="true">&#9790;</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Read less, get the point.</h1>
+        <p class="hero-copy">Paste any online article link to extract the key sentences in reading order.</p>
+      </section>
+
+      <section class="card form-card" aria-label="Summarize an article">
+        <form id="summarizeForm" novalidate>
+          <label class="field-label" for="urlInput">Article URL</label>
+          <div class="input-row">
+            <input
+              id="urlInput"
+              name="url"
+              type="url"
+              inputmode="url"
+              autocomplete="url"
+              placeholder="https://en.wikipedia.org/wiki/Natural_language_processing"
+              required
+            />
+            <button id="submitBtn" class="primary-btn" type="submit">
+              <span class="btn-label">Summarize</span>
+              <span class="spinner" hidden aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="controls-row">
+            <div class="slider-group">
+              <label class="slider-label" for="sentenceRange">
+                Summary length
+                <span class="badge"><span id="sentenceValue">5</span> sentences</span>
+              </label>
+              <input id="sentenceRange" name="sentences" type="range" min="1" max="15" value="5" />
+            </div>
+
+            <div class="examples">
+              <span class="examples-label">Try:</span>
+              <button
+                class="chip"
+                type="button"
+                data-url="https://en.wikipedia.org/wiki/Natural_language_processing"
+              >NLP (Wikipedia)</button>
+              <button
+                class="chip"
+                type="button"
+                data-url="https://en.wikipedia.org/wiki/Artificial_intelligence"
+              >AI (Wikipedia)</button>
+            </div>
+          </div>
+        </form>
+
+        <div id="errorBox" class="error-box" role="alert" hidden></div>
+      </section>
+
+      <section id="resultCard" class="card result-card" aria-live="polite" hidden>
+        <div class="result-header">
+          <div class="result-meta">
+            <a id="sourceLink" class="source-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+            <h2 id="articleTitle" class="article-title"></h2>
+          </div>
+          <div class="result-actions">
+            <div class="segmented" role="group" aria-label="View mode">
+              <button id="viewParagraphBtn" class="seg-btn active" type="button">Paragraph</button>
+              <button id="viewBulletsBtn" class="seg-btn" type="button">Bullets</button>
+            </div>
+            <button id="copyBtn" class="secondary-btn" type="button">Copy</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat">
+            <span class="stat-value" id="statReduction">0%</span>
+            <span class="stat-label">Shorter</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="statSaved">0 min</span>
+            <span class="stat-label">Time saved</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="statSummaryWords">0</span>
+            <span class="stat-label">Summary words</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="statOriginalWords">0</span>
+            <span class="stat-label">Original words</span>
+          </div>
+        </div>
+
+        <div id="summaryParagraph" class="summary-paragraph"></div>
+        <ul id="summaryBullets" class="summary-bullets" hidden></ul>
+
+        <div class="result-footer">
+          <button id="clearBtn" class="text-btn" type="button">Clear result</button>
+        </div>
+      </section>
+
+      <section id="historySection" class="history-section" hidden>
+        <div class="history-header">
+          <h3>Recent summaries</h3>
+          <button id="clearHistoryBtn" class="text-btn" type="button">Clear</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Runs locally with Flask, BeautifulSoup, and NLTK frequency summarization.</p>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
